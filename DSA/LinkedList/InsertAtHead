@@ -1,0 +1,9 @@
+public Node insertAtHead(Node head, int data)
+    {
+        Node newNode = new Node(data, null);
+        newNode.next = head;
+        head = newNode;
+        return head;
+
+        // return new Node(data,head);
+    }
