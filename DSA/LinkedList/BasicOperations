@@ -1,0 +1,75 @@
+import java.util.Scanner;
+
+public class Node {
+
+    int data;
+    Node next;
+
+    Node(int data, Node next)
+    {
+        this.data = data;
+        this.next = next;
+    }
+
+    public void printLinkedList(Node head)
+    {
+        while(head!=null)
+        {
+            System.out.println(head.data);
+            head = head.next;
+        }
+    }
+
+    public int lengthOfLinkedList(Node head)
+    {
+        int count = 0;
+        while(head!=null)
+        {
+            head = head.next;
+            count++;
+        }
+
+        return count;
+    }
+
+    public boolean elementsExists(Node head, int data)
+    {
+        while(head!=null)
+        {
+            if(head.data == data)
+            {
+                return true;
+            }
+            head = head.next;
+        }
+        return false;
+    }
+}
+
+
+public class CreatingLinkedList {
+
+    public static void main(String[] args){
+
+        Node head = new Node(24, null);
+        Node current = head;
+        Scanner sc = new Scanner(System.in);
+        for(int i=1; i<5; i++)
+        {
+            Node newNode = new Node(sc.nextInt(), null);
+            current.next = newNode;
+            current = newNode;
+        }
+
+        head.printLinkedList(head);
+        int length = head.lengthOfLinkedList(head);
+        System.out.println("Length of the linked list is" + length);
+
+        boolean exists = head.elementsExists(head, 29);
+
+        System.out.println(exists);
+
+
+    }
+
+}
