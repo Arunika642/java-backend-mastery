@@ -1,7 +1,6 @@
 public Node insertAtTail(Node head, int data)
 {
     Node newNode = new Node(data, null);
-
     if(head == null)
     {
         return newNode;
