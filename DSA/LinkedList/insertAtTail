@@ -5,7 +5,6 @@ public Node insertAtTail(Node head, int data)
     {
         return newNode;
     }
-
     Node temp = head;
 
     while(temp.next != null)
